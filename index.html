@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HYPER PAY</title>
+
+  <script type="module" src="backend.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial;
+    }
+
+    body{
+      background:#f5f9ff;
+      color:#111;
+    }
+
+    .header{
+      background:linear-gradient(135deg,#0066ff,#00aaff);
+      color:white;
+      padding:25px;
+      border-radius:0 0 30px 30px;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:bold;
+    }
+
+    .balance{
+      margin-top:20px;
+      background:white;
+      color:#111;
+      padding:20px;
+      border-radius:20px;
+    }
+
+    .balance h1{
+      font-size:35px;
+    }
+
+    .container{
+      padding:15px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      cursor:pointer;
+      transition:0.3s;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:scale(1.03);
+    }
+
+    .card h3{
+      margin-top:10px;
+    }
+
+    .section{
+      margin-top:25px;
+    }
+
+    .input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      background:#eef4ff;
+      border-radius:12px;
+      margin-top:12px;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#0066ff;
+      color:white;
+      border-radius:12px;
+      margin-top:15px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .btn:hover{
+      background:#0052cc;
+    }
+
+    .history{
+      margin-top:20px;
+    }
+
+    .history-item{
+      background:white;
+      padding:15px;
+      border-radius:15px;
+      margin-top:10px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .receipt{
+      color:#0066ff;
+      cursor:pointer;
+      margin-top:8px;
+    }
+
+    .hidden{
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">HYPER PAY</div>
+
+    <div class="balance">
+      <p>Wallet Balance</p>
+      <h1 id="balance">₹0</h1>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="grid">
+
+      <div class="card" onclick="showSection('sendSection')">
+        💸
+        <h3>Send Money</h3>
+      </div>
+
+      <div class="card" onclick="showSection('withdrawSection')">
+        🏧
+        <h3>Withdraw</h3>
+      </div>
+
+      <div class="card" onclick="showSection('addFundSection')">
+        ➕
+        <h3>Add Fund</h3>
+      </div>
+
+      <div class="card" onclick="showSection('giftSection')">
+        🎁
+        <h3>Gift Code</h3>
+      </div>
+
+      <div class="card" onclick="showSection('lifafaSection')">
+        🧧
+        <h3>Lifafa</h3>
+      </div>
+
+      <div class="card" onclick="showSection('profileSection')">
+        👤
+        <h3>Profile</h3>
+      </div>
+
+    </div>
+
+    <!-- SEND MONEY -->
+    <div class="section hidden" id="sendSection">
+      <h2>Send Money</h2>
+
+      <input class="input" id="sendNumber" placeholder="Phone Number">
+      <input class="input" id="sendAmount" placeholder="Amount">
+
+      <button class="btn" onclick="sendMoney()">
+        Send Now
+      </button>
+    </div>
+
+    <!-- WITHDRAW -->
+    <div class="section hidden" id="withdrawSection">
+      <h2>Withdraw</h2>
+
+      <input class="input" id="upiId" placeholder="UPI ID">
+      <input class="input" id="withdrawAmount" placeholder="Amount">
+
+      <button class="btn" onclick="withdrawMoney()">
+        Withdraw
+      </button>
+    </div>
+
+    <!-- ADD FUND -->
+    <div class="section hidden" id="addFundSection">
+      <h2>Add Fund</h2>
+
+      <input class="input" id="fundAmount" placeholder="Amount">
+
+      <button class="btn" onclick="addFund()">
+        Add Fund
+      </button>
+    </div>
+
+    <!-- GIFT -->
+    <div class="section hidden" id="giftSection">
+      <h2>Create Gift Code</h2>
+
+      <input class="input" id="giftAmount" placeholder="Amount">
+
+      <button class="btn" onclick="createGiftCode()">
+        Create Gift
+      </button>
+
+      <input class="input" id="claimGift" placeholder="Enter Gift Code">
+
+      <button class="btn" onclick="claimGiftCode()">
+        Claim Gift
+      </button>
+    </div>
+
+    <!-- LIFAFA -->
+    <div class="section hidden" id="lifafaSection">
+      <h2>Create Lifafa</h2>
+
+      <input class="input" id="lifafaAmount" placeholder="Per User Amount">
+      <input class="input" id="lifafaUsers" placeholder="Total Users">
+
+      <button class="btn" onclick="createLifafa()">
+        Create Lifafa
+      </button>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="section hidden" id="profileSection">
+      <h2>Profile</h2>
+
+      <p>Name: <span id="profileName"></span></p>
+      <p>Email: <span id="profileEmail"></span></p>
+      <p>Telegram ID: <span id="profileTelegram"></span></p>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="section">
+      <h2>Transaction History</h2>
+
+      <div class="history" id="history"></div>
+    </div>
+
+  </div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(x=>{
+    x.classList.add('hidden')
+  })
+
+  document.getElementById(id).classList.remove('hidden')
+}
+</script>
+
+</body>
+</html>

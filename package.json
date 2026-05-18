@@ -1,0 +1,14 @@
+{
+  "name": "hyper-pay",
+  "version": "1.0.0",
+  "description": "Hyper Pay Wallet",
+  "main": "pay.js",
+  "scripts": {
+    "start": "node pay.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "firebase": "^10.12.2",
+    "firebase-admin": "^12.1.0"
+  }
+}
